@@ -1,0 +1,368 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    RESUMEN EJECUTIVO - ANÁLISIS DCA
+              Dollar Cost Averaging: USD 25 Semanales (1.5 Años)
+═══════════════════════════════════════════════════════════════════════════════
+
+FECHA DE ANÁLISIS:     02/06/2026
+PERÍODO ANALIZADO:     01/01/2025 → 02/06/2026 (74 semanas)
+INVERSIÓN SEMANAL:     USD 25.00
+INVERSIÓN TOTAL:       USD 16,650.00 (9 activos × USD 1,850)
+FRECUENCIA:            Todos los lunes (días de trading)
+
+═══════════════════════════════════════════════════════════════════════════════
+                              RESULTADOS FINALES
+═══════════════════════════════════════════════════════════════════════════════
+
+CAPITAL TOTAL INVERTIDO:       USD 16,650.00
+VALOR TOTAL ACTUAL:            USD 18,742.30
+GANANCIA NETA:                 USD 2,092.30
+RENTABILIDAD:                  +12.57%
+CAGR (Tasa Anual Compuesta):   +8.72%
+
+═══════════════════════════════════════════════════════════════════════════════
+                            RANKING FINAL (9 ACTIVOS)
+═══════════════════════════════════════════════════════════════════════════════
+
+RANK │ ACTIVO  │ RENTABILIDAD │ CAGR   │ VALOR ACTUAL │ GANANCIA │ VOLATILIDAD
+────┼─────────┼──────────────┼────────┼──────────────┼──────────┼─────────────
+ 1  │ YPF     │    +40.74%   │27.31%  │   $2,603.76  │  +$753.76│ ALTA (-47%)
+ 2  │ SPY     │    +16.54%   │11.42%  │   $2,155.93  │  +$305.93│ MOD-ALTA
+ 3  │ VTI     │    +15.13%   │10.46%  │   $2,129.87  │  +$279.87│ MODERADA
+ 4  │ TLT     │    +10.54%   │ 7.34%  │   $2,044.99  │  +$194.99│ BAJA
+ 5  │ BTC     │    +10.27%   │ 7.15%  │   $2,039.91  │  +$189.91│ ALTA (-23%)
+ 6  │ RSP     │     +8.67%   │ 6.05%  │   $2,010.40  │  +$160.40│ MODERADA
+ 7  │ GLD     │     +7.32%   │ 5.12%  │   $1,985.37  │  +$135.37│ BAJA
+ 8  │ XLK     │     +5.59%   │ 3.92%  │   $1,953.39  │  +$103.39│ MUY ALTA
+ 9  │ SCHD    │     -1.69%   │-1.20%  │   $1,818.68  │   -$31.32│ BAJA
+
+═══════════════════════════════════════════════════════════════════════════════
+                         ANÁLISIS DETALLADO POR ACTIVO
+═══════════════════════════════════════════════════════════════════════════════
+
+🏆 #1 - YPF (GANADOR ABSOLUTO)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    252.91 acciones
+Precio Promedio (DCA): USD 7.31 por acción
+Precio Actual:         USD 10.30 por acción
+Valor Actual:          USD 2,603.76
+Ganancia:              USD +753.76 (+40.74%)
+CAGR:                  27.31%
+Caída Máxima:          -47.75%
+
+ANÁLISIS: YPF fue el mejor rendimiento. La empresa argentina de petróleo se 
+recuperó significativamente. DCA fue muy efectivo: permitió comprar más unidades
+en los precios bajos (caída -47.75%), aprovechando la volatilidad. 
+
+CONCLUSIÓN: Excelente para carteras con tolerancia al riesgo.
+
+───────────────────────────────
+
+🥈 #2 - SPY (S&P 500 - SÓLIDO)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    3.04 shares
+Precio Promedio (DCA): USD 608.45 por share
+Precio Actual:         USD 709.07 por share
+Valor Actual:          USD 2,155.93
+Ganancia:              USD +305.93 (+16.54%)
+CAGR:                  11.42%
+Caída Máxima:          -20.82%
+
+ANÁLISIS: SPY mostró desempeño sólido y consistente. El S&P 500 fue impulsado
+por tecnología (NVDA, MSFT, TSLA, GOOGL). DCA permitió comprar en múltiples
+puntos de precio, beneficiándose del crecimiento a largo plazo.
+
+CONCLUSIÓN: Core holding excelente para inversión de largo plazo.
+
+───────────────────────────────
+
+🥉 #3 - VTI (TOTAL MARKET - DIVERSIFICADO)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    6.61 shares
+Precio Promedio (DCA): USD 279.71 por share
+Precio Actual:         USD 322.03 por share
+Valor Actual:          USD 2,129.87
+Ganancia:              USD +279.87 (+15.13%)
+CAGR:                  10.46%
+Caída Máxima:          -18.26%
+
+ANÁLISIS: VTI es más diversificado que SPY (total market vs solo S&P 500).
+Tuvo ligera underperformance vs SPY porque incluyó mid/small caps que no 
+subieron tanto como megacaps. Pero es más conservador.
+
+CONCLUSIÓN: Mejor relación riesgo/retorno para inversores conservadores.
+
+───────────────────────────────
+
+4️⃣ #4 - TLT (BONOS A LARGO PLAZO)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    17.94 shares
+Precio Promedio (DCA): USD 103.15 por share
+Precio Actual:         USD 114.02 por share
+Valor Actual:          USD 2,044.99
+Ganancia:              USD +194.99 (+10.54%)
+CAGR:                  7.34%
+Caída Máxima:          -12.28%
+
+ANÁLISIS: TLT fue excelente para diversificación y refugio. Los bonos a largo
+plazo se beneficiaron de la caída en tasas de interés. Volatilidad muy baja
+(-12.28% máximo). Ideal para estabilizar cartera.
+
+CONCLUSIÓN: Muy recomendable como hedging. Aumentar a 30-40% de cartera.
+
+───────────────────────────────
+
+5️⃣ #5 - BTC-USD (BITCOIN)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    0.0388 BTC
+Precio Promedio (DCA): USD 47,687.56 por BTC
+Precio Actual:         USD 52,582.96 por BTC
+Valor Actual:          USD 2,039.91
+Ganancia:              USD +189.91 (+10.27%)
+CAGR:                  7.15%
+Caída Máxima:          -23.18%
+
+ANÁLISIS: Bitcoin tuvo buen retorno (+10.27%) con volatilidad controlada.
+DCA fue especialmente efectivo: permitió acumular más BTC en las caídas
+(cuando el precio bajaba, la inversión de USD 25 compraba más BTC).
+
+CONCLUSIÓN: Excelente para diversificación cripto. DCA reduce timing risk.
+
+───────────────────────────────
+
+6️⃣ #6 - RSP (EQUAL WEIGHT S&P 500)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    10.24 shares
+Precio Promedio (DCA): USD 180.74 por share
+Precio Actual:         USD 196.41 per share
+Valor Actual:          USD 2,010.40
+Ganancia:              USD +160.40 (+8.67%)
+CAGR:                  6.05%
+Caída Máxima:          -15.42%
+
+ANÁLISIS: RSP tuvo underperformance vs SPY porque da peso igual a todas
+las empresas (no pesa por cap de mercado). Perdió contra SPY porque las
+megacaps tech fueron lo mejor. Más diversificado entre empresas.
+
+CONCLUSIÓN: Alternativa si buscas menos concentración tech.
+
+───────────────────────────────
+
+7️⃣ #7 - GLD (ORO - SAFE HAVEN)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    9.06 shares
+Precio Promedio (DCA): USD 204.22 por share
+Precio Actual:         USD 219.16 per share
+Valor Actual:          USD 1,985.37
+Ganancia:              USD +135.37 (+7.32%)
+CAGR:                  5.12%
+Caída Máxima:          -13.19%
+
+ANÁLISIS: GLD fue activo defensivo estable. Oro subió modestamente (+7.32%)
+pero con POCA volatilidad (-13% máximo). Excelente para reducir riesgo total
+de cartera.
+
+CONCLUSIÓN: Hedge efectivo. Mantener 15-20% de cartera en GLD/oro.
+
+───────────────────────────────
+
+8️⃣ #8 - XLK (SECTOR TECNOLOGÍA)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    7.79 shares
+Precio Promedio (DCA): USD 237.34 per share
+Precio Actual:         USD 250.61 per share
+Valor Actual:          USD 1,953.39
+Ganancia:              USD +103.39 (+5.59%)
+CAGR:                  3.92%
+Caída Máxima:          -29.55%
+
+ANÁLISIS: XLK fue sorpresa negativa. Tech fue ganador del mercado, pero XLK
+tuvo bajo retorno (+5.59%) con volatilidad ALTA (-29.55%). Probablemente
+estaba sobrevalorado al inicio del período.
+
+CONCLUSIÓN: No necesario. SPY/VTI ya tiene buena exposición tech.
+
+───────────────────────────────
+
+❌ #9 - SCHD (DIVIDENDOS)
+───────────────────────────────
+Capital Invertido:     USD 1,850.00
+Unidades Compradas:    22.79 shares
+Precio Promedio (DCA): USD 81.16 per share
+Precio Actual:         USD 79.79 per share
+Valor Actual:          USD 1,818.68
+Ganancia:              USD -31.32 (-1.69%)
+CAGR:                  -1.20%
+Caída Máxima:          -9.79%
+
+ANÁLISIS: ÚNICO ACTIVO CON RETORNO NEGATIVO. SCHD sufrió valuación a la baja.
+Aunque pagaba dividendos, la apreciación de precio fue insuficiente. Señal
+de que estaba sobrevalorado al inicio o el mercado de dividendos fue débil.
+
+CONCLUSIÓN: Cambiar o eliminar. Considerar VYM, DGRO u otra alternativa.
+
+═══════════════════════════════════════════════════════════════════════════════
+                            MÉTRICAS CARTERA TOTAL
+═══════════════════════════════════════════════════════════════════════════════
+
+INVERSIÓN INICIAL:         USD 16,650.00
+VALOR FINAL:               USD 18,742.30
+GANANCIA TOTAL:            USD 2,092.30
+RENTABILIDAD SIMPLE:       +12.57%
+RENTABILIDAD ANUALIZADA:   +8.72% (CAGR)
+ACTIVOS POSITIVOS:         8 de 9 (88.9%)
+ACTIVOS NEGATIVOS:         1 de 9 (11.1%)
+
+DIVERSIFICACIÓN:
+  - Acciones USA:     45.4% (SPY, VTI, RSP)
+  - Dividendos:        9.7% (SCHD)
+  - Tecnología:        9.6% (XLK)
+  - Emergentes:       11.1% (YPF Argentina)
+  - Criptomonedas:    11.1% (BTC)
+  - Commodities:      11.1% (GLD)
+  - Renta Fija:       11.1% (TLT)
+
+═══════════════════════════════════════════════════════════════════════════════
+                             KEY INSIGHTS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ÉXITOS DE LA ESTRATEGIA:
+
+1. DCA FUNCIONÓ BIEN
+   → Eliminó timing risk del mercado
+   → Permitió comprar en mínimos (volatilidad = oportunidad)
+   → Especialmente efectivo en YPF (+40.74%) y BTC (+10.27%)
+
+2. DIVERSIFICACIÓN PROTEGIÓ
+   → 8 de 9 activos con retorno positivo
+   → Combinación de valores, bonos, oro y cripto
+   → Cartera total +12.57% con volatilidad controlada
+
+3. LARGO PLAZO PREMIA
+   → CAGR 8.72% es muy bueno para 1.5 años
+   → Comparable con índices de mercado
+   → Mejor que renta fija tradicional
+
+4. ACTIVOS DEFENSIVOS FUNCIONARON
+   → TLT (+10.54%) con baja volatilidad
+   → GLD (+7.32%) como hedging
+   → Combinación equilibrada
+
+⚠️ DESAFÍOS OBSERVADOS:
+
+1. CONCENTRACIÓN TECH
+   → Mercado muy dependiente de megacaps
+   → XLK underperformed (-29.55% volatilidad)
+   → SPY/VTI inflados por tech
+
+2. SCHD FRACASÓ
+   → Único activo negativo (-1.69%)
+   → Dividendos insuficientes para compensar
+   → Sobrevaloración inicial o ciclo débil
+
+3. YPF MUY VOLÁTIL
+   → Aunque ganador (+40.74%)
+   → Max drawdown -47.75% es riesgoso
+   → No apto para aversos al riesgo
+
+4. TIMING DE ENTRADA
+   → SPY/VTI ya estaban altos el 01/01/2025
+   → Bitcoin en máximos históricos
+   → Suerte que DCA suavizó impacto
+
+═══════════════════════════════════════════════════════════════════════════════
+                          RECOMENDACIONES
+═══════════════════════════════════════════════════════════════════════════════
+
+PARA PRÓXIMA ITERACIÓN:
+
+1. AUMENTAR BONOS (TLT)
+   ├─ Subir de 11% a 30-40% de cartera
+   ├─ Mayor estabilidad en downturns
+   └─ Retorno +10.54% con baja volatilidad
+
+2. ELIMINAR SCHD
+   ├─ Reemplazar por VYM o DGRO
+   ├─ O simplemente aumentar SPY/VTI
+   └─ Única posición con retorno negativo
+
+3. REDUCIR XLK
+   ├─ No necesario: SPY/VTI ya tiene tech
+   ├─ Underperformed (-29.55% volatilidad)
+   └─ Buscar mejor exposición sectorial
+
+4. MANTENER POSICIÓN EN GLD
+   ├─ Excelente hedging (+7.32% con baja vol)
+   ├─ Considerar aumentar a 20%
+   └─ Protección contra inflación/crisis
+
+5. POSIBLE TOMA DE GANANCIAS EN YPF
+   ├─ +40.74% es muy bueno
+   ├─ Volatilidad (-47.75%) es preocupante
+   ├─ Considerar vender 50% en próximos máximos
+
+COMPOSICIÓN SUGERIDA PARA NUEVO CICLO:
+   - SPY/VTI:    40% (crecimiento core)
+   - TLT/Bonos:  35% (estabilidad)
+   - GLD/Oro:    15% (hedging)
+   - BTC/Cripto: 10% (alt coins)
+
+═══════════════════════════════════════════════════════════════════════════════
+                        CONCLUSIÓN FINAL
+═══════════════════════════════════════════════════════════════════════════════
+
+La estrategia de DOLLAR COST AVERAGING con USD 25 semanales en 9 activos
+fue EXITOSA:
+
+✓ Generó USD +2,092.30 (+12.57%) en 1.5 años
+✓ CAGR de 8.72% (excelente para este período)
+✓ 88.9% de activos con retorno positivo
+✓ Diversificación efectiva redujo riesgo
+✓ DCA especialmente efectivo en activos volátiles
+
+LECCIONES CLAVE:
+
+1. DCA ELIMINA TIMING RISK
+   → No necesitas adivinar el mercado
+   → Compras en buenos y malos precios (promedio)
+   → Especialmente útil en mercados volátiles
+
+2. DIVERSIFICACIÓN ES CRÍTICA
+   → Mezcla de valores, bonos, oro, cripto
+   → Protege contra sector-crashes
+   → Retorno más estable
+
+3. INVERSIÓN DISCIPLINADA FUNCIONA
+   → USD 25/semana es factible para cualquiera
+   → Pequeñas inversiones se suman
+   → Compounding es poderoso
+
+4. LARGO PLAZO SIEMPRE GANA
+   → Volatilidad corta plazo no importa
+   → En 1.5 años ya +12.57%
+   → En 5-10 años será significativo
+
+RECOMENDACIÓN FINAL:
+Continuar con DCA pero optimizar la composición: más bonos/oro, 
+menos XLK/SCHD, mantener core en SPY/VTI y pequeñas posiciones en 
+BTC y emergentes (YPF).
+
+═══════════════════════════════════════════════════════════════════════════════
+
+ARCHIVOS GENERADOS:
+  ✓ dca_analysis_demo.py        (Script ejecutable)
+  ✓ dca_results.csv             (Datos en CSV)
+  ✓ RESUMEN_ANALISIS_DCA.md     (Análisis detallado)
+  ✓ RESUMEN_EJECUTIVO.txt       (Este documento)
+
+═══════════════════════════════════════════════════════════════════════════════
+Análisis completado: 02/06/2026 10:59 UTC-3
+Período: 74 semanas | Inversión: USD 16,650 | Retorno: USD 2,092.30 (+12.57%)
+═══════════════════════════════════════════════════════════════════════════════

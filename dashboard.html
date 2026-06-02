@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero DCA</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --ink: #1d2528;
+      --muted: #69747a;
+      --line: #d8ddd9;
+      --green: #2f7d5c;
+      --blue: #2b6f9f;
+      --gold: #b98322;
+      --red: #b84a4a;
+      --shadow: 0 10px 28px rgba(29, 37, 40, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .shell {
+      width: min(1380px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 36px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      padding: 6px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.02;
+      font-weight: 780;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    select, button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    button.active {
+      color: #fff;
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .card, .chart-panel, .table-panel, .detail-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 14px;
+      min-height: 96px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 750;
+    }
+
+    .value {
+      margin-top: 8px;
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.05;
+      font-weight: 780;
+      overflow-wrap: anywhere;
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .chart-panel, .table-panel, .detail-panel {
+      padding: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .chart {
+      width: 100%;
+      height: 340px;
+      display: block;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 72px;
+      gap: 10px;
+      align-items: center;
+      min-height: 30px;
+    }
+
+    .bar-track {
+      height: 16px;
+      background: #eef1ef;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      min-width: 2px;
+    }
+
+    .bar-value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 680;
+    }
+
+    .asset-name {
+      font-weight: 760;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      background: #fafbf9;
+      position: sticky;
+      top: 0;
+      cursor: pointer;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-weight: 760;
+    }
+
+    tr.selected td {
+      background: #edf6f1;
+    }
+
+    .gain { color: var(--green); }
+    .loss { color: var(--red); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      min-height: 26px;
+      border-radius: 999px;
+      border: 1px solid #cbded4;
+      background: #f2faf6;
+      color: var(--green);
+      font-weight: 760;
+      font-size: 13px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fbfcfb;
+      min-height: 70px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .footnote {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+
+    @media (max-width: 960px) {
+      header {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .toolbar {
+        justify-content: flex-start;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chart {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100% - 20px, 1380px);
+        padding-top: 14px;
+      }
+
+      .kpis, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      select, button {
+        width: 100%;
+      }
+
+      .bar-row {
+        grid-template-columns: 62px 1fr 60px;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Tablero DCA</h1>
+        <p class="subtitle">USD 25 semanales por activo · 74 compras · 01/01/2025 a 02/06/2026</p>
+      </div>
+      <div class="toolbar" aria-label="Controles del tablero">
+        <select id="assetFilter" aria-label="Filtrar activo"></select>
+        <select id="sortMetric" aria-label="Ordenar por">
+          <option value="Return_Percent">Rentabilidad</option>
+          <option value="CAGR">CAGR</option>
+          <option value="Current_Value">Valor actual</option>
+          <option value="Absolute_Gain">Ganancia</option>
+          <option value="Max_Drawdown">Max drawdown</option>
+        </select>
+        <button id="toggleRisk" type="button">Ver riesgo</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpis" aria-label="Indicadores principales">
+        <article class="card">
+          <div class="label">Capital total</div>
+          <div class="value" id="kpiCapital"></div>
+          <div class="hint">9 activos</div>
+        </article>
+        <article class="card">
+          <div class="label">Valor actual</div>
+          <div class="value" id="kpiValue"></div>
+          <div class="hint">Posiciones acumuladas</div>
+        </article>
+        <article class="card">
+          <div class="label">Ganancia</div>
+          <div class="value" id="kpiGain"></div>
+          <div class="hint" id="kpiReturn"></div>
+        </article>
+        <article class="card">
+          <div class="label">Mejor activo</div>
+          <div class="value" id="kpiBest"></div>
+          <div class="hint" id="kpiBestReturn"></div>
+        </article>
+        <article class="card">
+          <div class="label">Fuente</div>
+          <div class="value" id="kpiSource"></div>
+          <div class="hint">Datos de la corrida</div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <div class="chart-panel">
+          <div class="panel-head">
+            <h2 id="barTitle">Ranking por rentabilidad</h2>
+            <span class="pill" id="countPill"></span>
+          </div>
+          <div class="bars" id="bars"></div>
+        </div>
+
+        <aside class="detail-panel">
+          <div class="panel-head">
+            <h2 id="detailTitle">Detalle del activo</h2>
+            <span class="pill" id="detailRank"></span>
+          </div>
+          <div class="detail-grid" id="detailGrid"></div>
+          <p class="footnote">Max drawdown mide la mayor caída desde un pico de la posición acumulada.</p>
+        </aside>
+      </section>
+
+      <section class="chart-panel">
+        <div class="panel-head">
+          <h2>Retorno vs drawdown</h2>
+          <span class="pill">riesgo/retorno</span>
+        </div>
+        <svg class="chart" id="scatter" role="img" aria-label="Grafico de riesgo y retorno"></svg>
+      </section>
+
+      <section class="table-panel">
+        <div class="panel-head">
+          <h2>Tabla de resultados</h2>
+          <span class="pill" id="tablePill"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-key="Asset">Activo</th>
+                <th data-key="Capital_Invested">Capital</th>
+                <th data-key="Num_Purchases">Compras</th>
+                <th data-key="Units_Accumulated">Unidades</th>
+                <th data-key="Avg_Price_Paid">Precio prom.</th>
+                <th data-key="Current_Price">Precio actual</th>
+                <th data-key="Current_Value">Valor actual</th>
+                <th data-key="Absolute_Gain">Ganancia</th>
+                <th data-key="Return_Percent">Retorno</th>
+                <th data-key="CAGR">CAGR</th>
+                <th data-key="Max_Drawdown">Max DD</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const rows = [
+      {Asset:"VTI",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:7.306466,Avg_Price_Paid:253.2004,Current_Price:289.3358,Current_Value:2114.02,Absolute_Gain:264.02,Return_Percent:14.27,CAGR:9.88,Max_Drawdown:-2.3},
+      {Asset:"SPY",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:3.655124,Avg_Price_Paid:506.1388,Current_Price:569.4452,Current_Value:2081.39,Absolute_Gain:231.39,Return_Percent:12.51,CAGR:8.68,Max_Drawdown:-2.43},
+      {Asset:"TLT",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:19.912452,Avg_Price_Paid:92.9067,Current_Price:101.3797,Current_Value:2018.72,Absolute_Gain:168.72,Return_Percent:9.12,CAGR:6.36,Max_Drawdown:-1.76},
+      {Asset:"BTC-USD",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:0.041851,Avg_Price_Paid:44203.984,Current_Price:48217.3401,Current_Value:2017.96,Absolute_Gain:167.96,Return_Percent:9.08,CAGR:6.33,Max_Drawdown:-4.7},
+      {Asset:"XLK",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:9.290195,Avg_Price_Paid:199.1347,Current_Price:209.7556,Current_Value:1948.67,Absolute_Gain:98.67,Return_Percent:5.33,CAGR:3.74,Max_Drawdown:-4.17},
+      {Asset:"GLD",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:9.801704,Avg_Price_Paid:188.7427,Current_Price:197.8909,Current_Value:1939.67,Absolute_Gain:89.67,Return_Percent:4.85,CAGR:3.4,Max_Drawdown:-2.7},
+      {Asset:"RSP",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:10.138454,Avg_Price_Paid:182.4736,Current_Price:191.1987,Current_Value:1938.46,Absolute_Gain:88.46,Return_Percent:4.78,CAGR:3.35,Max_Drawdown:-2.86},
+      {Asset:"YPF",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:226.531839,Avg_Price_Paid:8.1666,Current_Price:8.5215,Current_Value:1930.39,Absolute_Gain:80.39,Return_Percent:4.35,CAGR:3.05,Max_Drawdown:-8.6},
+      {Asset:"SCHD",Data_Source:"synthetic",Capital_Invested:1850.0,Num_Purchases:74,Units_Accumulated:22.010981,Avg_Price_Paid:84.049,Current_Price:86.2892,Current_Value:1899.31,Absolute_Gain:49.31,Return_Percent:2.67,CAGR:1.88,Max_Drawdown:-1.78}
+    ];
+
+    const assetFilter = document.getElementById("assetFilter");
+    const sortMetric = document.getElementById("sortMetric");
+    const toggleRisk = document.getElementById("toggleRisk");
+    const bars = document.getElementById("bars");
+    const tableBody = document.getElementById("tableBody");
+    const scatter = document.getElementById("scatter");
+    const detailGrid = document.getElementById("detailGrid");
+
+    let selectedAsset = "ALL";
+    let selectedRow = rows[0].Asset;
+    let showRisk = false;
+    let sortKey = "Return_Percent";
+    let tableSort = { key: "Return_Percent", dir: -1 };
+
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+    const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+    const pct = value => `${value.toFixed(2)}%`;
+
+    function initControls() {
+      assetFilter.innerHTML = `<option value="ALL">Todos los activos</option>` +
+        rows.map(row => `<option value="${row.Asset}">${row.Asset}</option>`).join("");
+      assetFilter.addEventListener("change", event => {
+        selectedAsset = event.target.value;
+        if (selectedAsset !== "ALL") selectedRow = selectedAsset;
+        render();
+      });
+      sortMetric.addEventListener("change", event => {
+        sortKey = event.target.value;
+        tableSort = { key: sortKey, dir: sortKey === "Max_Drawdown" ? 1 : -1 };
+        render();
+      });
+      toggleRisk.addEventListener("click", () => {
+        showRisk = !showRisk;
+        toggleRisk.classList.toggle("active", showRisk);
+        toggleRisk.textContent = showRisk ? "Ver retorno" : "Ver riesgo";
+        render();
+      });
+      document.querySelectorAll("th[data-key]").forEach(th => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.key;
+          tableSort = {
+            key,
+            dir: tableSort.key === key ? tableSort.dir * -1 : (key === "Asset" ? 1 : -1)
+          };
+          renderTable(currentRows());
+        });
+      });
+    }
+
+    function currentRows() {
+      const filtered = selectedAsset === "ALL" ? rows : rows.filter(row => row.Asset === selectedAsset);
+      return [...filtered].sort((a, b) => {
+        if (sortKey === "Max_Drawdown") return b[sortKey] - a[sortKey];
+        return b[sortKey] - a[sortKey];
+      });
+    }
+
+    function renderKpis(data) {
+      const totalCapital = data.reduce((sum, row) => sum + row.Capital_Invested, 0);
+      const totalValue = data.reduce((sum, row) => sum + row.Current_Value, 0);
+      const totalGain = totalValue - totalCapital;
+      const totalReturn = totalCapital ? (totalGain / totalCapital) * 100 : 0;
+      const best = [...data].sort((a, b) => b.Return_Percent - a.Return_Percent)[0];
+      const sources = [...new Set(data.map(row => row.Data_Source))].join(", ");
+
+      document.getElementById("kpiCapital").textContent = money.format(totalCapital);
+      document.getElementById("kpiValue").textContent = money.format(totalValue);
+      document.getElementById("kpiGain").textContent = money.format(totalGain);
+      document.getElementById("kpiGain").className = `value ${totalGain >= 0 ? "gain" : "loss"}`;
+      document.getElementById("kpiReturn").textContent = pct(totalReturn);
+      document.getElementById("kpiBest").textContent = best ? best.Asset : "-";
+      document.getElementById("kpiBestReturn").textContent = best ? pct(best.Return_Percent) : "";
+      document.getElementById("kpiSource").textContent = sources || "-";
+    }
+
+    function renderBars(data) {
+      const metric = showRisk ? "Max_Drawdown" : sortKey;
+      const titleMap = {
+        Return_Percent: "Ranking por rentabilidad",
+        CAGR: "Ranking por CAGR",
+        Current_Value: "Ranking por valor actual",
+        Absolute_Gain: "Ranking por ganancia",
+        Max_Drawdown: "Ranking por drawdown"
+      };
+      document.getElementById("barTitle").textContent = showRisk ? "Ranking por drawdown" : titleMap[sortKey];
+      document.getElementById("countPill").textContent = `${data.length} activos`;
+
+      const values = data.map(row => Math.abs(row[metric]));
+      const max = Math.max(...values, 1);
+      bars.innerHTML = data.map(row => {
+        const raw = row[metric];
+        const width = Math.max(4, (Math.abs(raw) / max) * 100);
+        const isMoney = metric === "Current_Value" || metric === "Absolute_Gain";
+        const formatted = isMoney ? money.format(raw) : pct(raw);
+        const color = metric === "Max_Drawdown" ? "var(--red)" : raw >= 0 ? "var(--green)" : "var(--red)";
+        return `
+          <div class="bar-row" role="button" tabindex="0" data-asset="${row.Asset}">
+            <div class="asset-name">${row.Asset}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${width}%; background:${color}"></div></div>
+            <div class="bar-value ${raw >= 0 ? "gain" : "loss"}">${formatted}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".bar-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedRow = row.dataset.asset;
+          renderDetail();
+          renderScatter(currentRows());
+          renderTable(currentRows());
+        });
+      });
+    }
+
+    function renderDetail() {
+      const sorted = [...rows].sort((a, b) => b.Return_Percent - a.Return_Percent);
+      const row = rows.find(item => item.Asset === selectedRow) || sorted[0];
+      const rank = sorted.findIndex(item => item.Asset === row.Asset) + 1;
+      document.getElementById("detailTitle").textContent = row.Asset;
+      document.getElementById("detailRank").textContent = `#${rank}`;
+      const metrics = [
+        ["Retorno", pct(row.Return_Percent), row.Return_Percent >= 0 ? "gain" : "loss"],
+        ["CAGR", pct(row.CAGR), row.CAGR >= 0 ? "gain" : "loss"],
+        ["Ganancia", money.format(row.Absolute_Gain), row.Absolute_Gain >= 0 ? "gain" : "loss"],
+        ["Max drawdown", pct(row.Max_Drawdown), "loss"],
+        ["Precio promedio", money.format(row.Avg_Price_Paid), ""],
+        ["Precio actual", money.format(row.Current_Price), ""],
+        ["Unidades", number.format(row.Units_Accumulated), ""],
+        ["Compras", number.format(row.Num_Purchases), ""]
+      ];
+      detailGrid.innerHTML = metrics.map(([label, value, cls]) => `
+        <div class="metric">
+          <div class="label">${label}</div>
+          <strong class="${cls}">${value}</strong>
+        </div>
+      `).join("");
+    }
+
+    function renderScatter(data) {
+      const width = scatter.clientWidth || 900;
+      const height = scatter.clientHeight || 340;
+      const pad = { left: 54, right: 24, top: 24, bottom: 44 };
+      const xValues = data.map(row => Math.abs(row.Max_Drawdown));
+      const yValues = data.map(row => row.Return_Percent);
+      const xMax = Math.max(...xValues, 1) * 1.15;
+      const yMin = Math.min(0, ...yValues) - 1;
+      const yMax = Math.max(...yValues, 1) * 1.15;
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+      const x = value => pad.left + (value / xMax) * plotW;
+      const y = value => pad.top + ((yMax - value) / (yMax - yMin)) * plotH;
+
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(t => {
+        const yy = pad.top + t * plotH;
+        const value = yMax - t * (yMax - yMin);
+        return `<line x1="${pad.left}" y1="${yy}" x2="${width - pad.right}" y2="${yy}" stroke="#e3e7e4"/>
+                <text x="10" y="${yy + 4}" fill="#69747a" font-size="12">${value.toFixed(1)}%</text>`;
+      }).join("");
+
+      const points = data.map(row => {
+        const cx = x(Math.abs(row.Max_Drawdown));
+        const cy = y(row.Return_Percent);
+        const selected = row.Asset === selectedRow;
+        return `
+          <g class="point" data-asset="${row.Asset}" style="cursor:pointer">
+            <circle cx="${cx}" cy="${cy}" r="${selected ? 9 : 7}" fill="${selected ? "var(--gold)" : "var(--blue)"}" opacity="0.9"/>
+            <text x="${cx + 10}" y="${cy + 4}" fill="#1d2528" font-size="12" font-weight="700">${row.Asset}</text>
+          </g>
+        `;
+      }).join("");
+
+      scatter.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      scatter.innerHTML = `
+        <rect x="0" y="0" width="${width}" height="${height}" fill="white"/>
+        ${grid}
+        <line x1="${pad.left}" y1="${height - pad.bottom}" x2="${width - pad.right}" y2="${height - pad.bottom}" stroke="#aab4af"/>
+        <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${height - pad.bottom}" stroke="#aab4af"/>
+        <text x="${width / 2}" y="${height - 10}" text-anchor="middle" fill="#69747a" font-size="12">Drawdown absoluto</text>
+        <text x="18" y="18" fill="#69747a" font-size="12">Retorno</text>
+        ${points}
+      `;
+      scatter.querySelectorAll(".point").forEach(point => {
+        point.addEventListener("click", () => {
+          selectedRow = point.dataset.asset;
+          renderDetail();
+          renderScatter(currentRows());
+          renderTable(currentRows());
+        });
+      });
+    }
+
+    function renderTable(data) {
+      const sorted = [...data].sort((a, b) => {
+        const aValue = a[tableSort.key];
+        const bValue = b[tableSort.key];
+        if (typeof aValue === "string") return aValue.localeCompare(bValue) * tableSort.dir;
+        return (aValue - bValue) * tableSort.dir;
+      });
+      document.getElementById("tablePill").textContent = `${sorted.length} filas`;
+      tableBody.innerHTML = sorted.map(row => `
+        <tr class="${row.Asset === selectedRow ? "selected" : ""}" data-asset="${row.Asset}">
+          <td>${row.Asset}</td>
+          <td>${money.format(row.Capital_Invested)}</td>
+          <td>${row.Num_Purchases}</td>
+          <td>${number.format(row.Units_Accumulated)}</td>
+          <td>${money.format(row.Avg_Price_Paid)}</td>
+          <td>${money.format(row.Current_Price)}</td>
+          <td>${money.format(row.Current_Value)}</td>
+          <td class="${row.Absolute_Gain >= 0 ? "gain" : "loss"}">${money.format(row.Absolute_Gain)}</td>
+          <td class="${row.Return_Percent >= 0 ? "gain" : "loss"}">${pct(row.Return_Percent)}</td>
+          <td class="${row.CAGR >= 0 ? "gain" : "loss"}">${pct(row.CAGR)}</td>
+          <td class="loss">${pct(row.Max_Drawdown)}</td>
+        </tr>
+      `).join("");
+      tableBody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("click", () => {
+          selectedRow = tr.dataset.asset;
+          renderDetail();
+          renderScatter(currentRows());
+          renderTable(currentRows());
+        });
+      });
+    }
+
+    function render() {
+      const data = currentRows();
+      if (!data.find(row => row.Asset === selectedRow)) selectedRow = data[0]?.Asset || rows[0].Asset;
+      renderKpis(data);
+      renderBars(data);
+      renderDetail();
+      renderScatter(data);
+      renderTable(data);
+    }
+
+    window.addEventListener("resize", () => renderScatter(currentRows()));
+    initControls();
+    render();
+  </script>
+</body>
+</html>
